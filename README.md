@@ -245,6 +245,7 @@ cover the rest of the reproduction.
 | `compare.csv` | 672 cells: sheet, cell, column, block, stream position, published, generated, diff |
 | `checks.py` | the numbered observations |
 | `make_overlays.py`, `overlays/` | the workbook's means drawn on Fig. 2a and on Fig. 1a of ref. 31 (needs the figure images in `sources/`) |
+| `fetch_sources.py` | downloads the published PDFs that the figure scripts read into `sources/` (public PMC Open Access copy, SHA-256 checked); the scripts call it themselves |
 | `figure_comparison.csv` | measured bar heights and recomputed means, one row per bar |
 | `screen/` | `rngdetect` screen inputs and outputs for the unexplained blocks; the seed-42 window search and its output |
 | `requirements.txt` | `numpy`, plus `matplotlib`, `pillow`, `pymupdf` for `make_overlays.py` |
@@ -256,7 +257,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
-python make_overlays.py
+python make_overlays.py   # first downloads what it reads into sources/ (fetch_sources.py)
 cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 ```
 
